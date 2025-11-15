@@ -1,0 +1,63 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.modal-overlay {
+  @include modal-overlay;
+}
+
+.modal-content {
+  @include modal-content;
+  
+  &--small {
+    width: 400px;
+  }
+  
+  &--medium {
+    width: 600px;
+  }
+  
+  &--large {
+    width: 800px;
+  }
+
+  @include mobile {
+    width: 95vw;
+    margin: $spacing-4;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-6 $spacing-6 0;
+  margin-bottom: $spacing-6;
+  border-bottom: 1px solid $gray-200;
+  padding-bottom: $spacing-4;
+}
+
+.modal-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $gray-800;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  padding: $spacing-2;
+  cursor: pointer;
+  color: $gray-500;
+  border-radius: $border-radius;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $gray-100;
+    color: $gray-700;
+  }
+}
+
+.modal-body {
+  padding: 0 $spacing-6 $spacing-6;
+}
